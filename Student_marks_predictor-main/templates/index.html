@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Performance Predictor</title>
+    <link href="httpa://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>📊 Student Performance Predictor</h2>
+        <form action="/" method="post">
+            <label for="name">Student Name:</label>
+            <input type="text" name="name" required>
+
+            <label for="uid">Student UID:</label>
+            <input type="text" name="uid" required>
+
+            <label for="attendance">Attendance (%):</label>
+            <input type="number" name="attendance" min="0" max="100" required>
+
+            <label for="assignment">Assignment Score:</label>
+            <input type="number" name="assignment" min="0" max="100" required>
+
+            <label for="quiz">Quiz Score:</label>
+            <input type="number" name="quiz" min="0" max="100" required>
+
+            <label for="midterm">Mid-Term Score:</label>
+            <input type="number" name="midterm" min="0" max="100" required>
+
+            <button type="submit">🔍 Predict Final Score</button>
+        </form>
+
+        {% if prediction %}
+            <h3>🎯 Predicted Final Exam Score: <strong>{{ prediction }}</strong></h3>
+            <h3>📚 Study Tips: <em>{{ study_tips }}</em></h3>
+            
+            <h3>📊 Student Performance Chart:</h3>
+            <img src="{{ url_for('static', filename='performance_chart.png') }}" alt="Performance Chart">
+
+            {% if report_filename %}
+                <h3>📄 Download Your Report:</h3>
+                <a href="{{ url_for('download_report', filename=report_filename) }}" target="_blank">
+                    <button class="download-btn">📥 Download Report Card (PDF)</button>
+                </a>
+            {% endif %}
+        {% endif %}
+    </div>
+</body>
+</html>
